@@ -98,7 +98,8 @@ function render(){
   if(done){if(o.c&&picked)cls+=' ok';else if(!o.c&&picked)cls+=' bad';else if(o.c)cls+=' miss'}
   const t=multi?'checkbox':'radio';
   return `<label class="${cls}" data-k="${k}"><input type="${t}" name="o" value="${k}" ${picked?'checked':''} ${done?'disabled':''}><span>${esc(o.t)}</span></label>`}).join('');
- $('#stage').innerHTML=`<div class="card ${done?'done':''}"><p class="q">${esc(q.q)}</p><p class="hint">${S.hint}</p><fieldset class="opts" id="opts">${html}</fieldset>${done?`<div class="res ${a.ok?'ok':'bad'}">${a.ok?'Дұрыс!':'Қате. Дұрыс жауап жасыл түспен көрсетілген.'}</div>`:''}<div class="nav"><button class="btn" id="prev" ${idx===0?'disabled':''}>Артқа</button><span class="spacer"></span>${done?`<button class="btn pri" id="next">${idx===n-1?'Нәтиже':'Келесі'}</button>`:(multi?`<button class="btn pri" id="chk" disabled>Тексеру</button>`:'')}</div></div>`;
+ const rightTxt=done&&!a.ok?q.opts.filter(o=>o.c).map(o=>esc(o.t)).join('; '):'';
+ $('#stage').innerHTML=`<div class="card ${done?'done':''}"><p class="q">${esc(q.q)}</p><p class="hint">${S.hint}</p><fieldset class="opts" id="opts">${html}</fieldset>${done?`<div class="res ${a.ok?'ok':'bad'}">${a.ok?'Дұрыс!':'Қате. Дұрыс жауап: '+rightTxt}</div>`:''}<div class="nav"><button class="btn" id="prev" ${idx===0?'disabled':''}>Артқа</button><span class="spacer"></span>${done?`<button class="btn pri" id="next">${idx===n-1?'Нәтиже':'Келесі'}</button>`:(multi?`<button class="btn pri" id="chk" disabled>Тексеру</button>`:'')}</div></div>`;
  $('#prev').onclick=()=>{idx--;render()};
  if(done)$('#next').onclick=()=>{idx++;render()};
  else{

@@ -1,4 +1,4 @@
-const CACHE = 'hrm2-test-v1';
+const CACHE = 'hrm2-test-v2';
 const ASSETS = ['./index.html', './hrm2-test.html', './manifest.json'];
 
 self.addEventListener('install', e => {
